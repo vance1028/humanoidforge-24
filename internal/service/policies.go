@@ -18,13 +18,6 @@ func (s *Service) Authorize(ctx context.Context, operatorID, action string) erro
 	return nil
 }
 
-func registrationFailure(err error) error {
-	if err == nil {
-		return nil
-	}
-	return fmt.Errorf("register operator: %s", err.Error())
-}
-
 func RequireSupervisor(ctx context.Context, s *Service, operatorID string) error {
 	return s.Authorize(ctx, operatorID, "close_mission")
 }

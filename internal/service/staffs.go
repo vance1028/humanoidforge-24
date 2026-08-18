@@ -22,7 +22,7 @@ func (s *Service) RegisterStaffMember(ctx context.Context, meta RequestMeta, nam
 			return fmt.Errorf("operator repository unavailable")
 		}
 		if err := repo.CreateStaffMember(ctx, operator); err != nil {
-			return registrationFailure(err)
+			return fmt.Errorf("register operator: %w", err)
 		}
 		return tx.WriteAudit(ctx, audit(meta, "operator", operator.ID, "create", "success", nil))
 	})
